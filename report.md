@@ -35,7 +35,7 @@ Main limitation so far: the speakers used come from only four states, so results
 | 1 | Prepared data, checked for leakage | Clean splits, and one scoring bug found | Done |
 | 2 | Fixed the scoring bug, chose the text column | Identical-looking words now match | Done |
 | 3 | Scored the original model (run A) | 56.8% WER on read speech, 76.9% on natural speech | Done |
-| 4 | Fine-tune (run B) | TBD | Notebook ready |
+| 4 | Fine-tune (run B) | TBD | Short test passed |
 | 5 | Noise and speed changes (run C), LoRA (run D) | TBD | Not started |
 | 6 | Error analysis, own recordings, demo | TBD | Not started |
 
@@ -117,7 +117,7 @@ Same sentence, "ड्रॉइंग बहुत अच्छा है", with
 | Before the fix | 25% | 9.1% |
 | After the fix | 0% | 0% |
 
-We have not counted how many clips are affected. The test clips did not change.
+Typing fixes changed 24 of the 5,007 training clips and 1 of the 268 validation clips. We have not counted the test clips affected. The test clips did not change.
 
 ### Trap 2: Whisper's cleaner deletes Hindi vowel signs (avoided)
 
@@ -250,6 +250,11 @@ The model invents text when there is no speech. A real product would need to det
 - We have not tested our own recordings, Hinglish or learner mistakes yet.
 
 ## Round 4: fine-tuned model (run B)
+
+**Short test, done.** We trained for only 50 steps to check that training, saving and scoring work. Validation WER was 54.5% at step 25 and 51.4% at step 50.
+This is not a final result.
+
+**Full run (3,000 steps):**
 
 - **What we got:** TBD
 - **Bugs found and fixed:** TBD
