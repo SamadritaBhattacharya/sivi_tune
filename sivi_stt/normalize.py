@@ -16,14 +16,20 @@ _SPLIT_VOWELS = {"\u093e\u0945": "\u0949", "\u093e\u0947": "\u094b", "\u093e\u09
 _NASAL_CLASSES = {"ङ": "कखगघ", "ञ": "चछजझ", "ण": "टठडढ", "न": "तथदध", "म": "पफबभ"}
 
 
-def normalize_strict(text) -> str:
-    """Main score: remove formatting differences only. Keeps matras, nukta and chandrabindu."""
-    if not isinstance(text, str):
-        return ""
+def clean_target(text) -> str:
+    """Fix only how the text is typed. Used for training text, and as the first step of scoring."""
     text = unicodedata.normalize("NFC", text)
     text = "".join(c for c in text if unicodedata.category(c) != "Cf")  # zero-width characters
     for split, single in _SPLIT_VOWELS.items():
         text = text.replace(split, single)
+    return " ".join(text.split())
+
+
+def normalize_strict(text) -> str:
+    """Main score: remove formatting differences only. Keeps matras, nukta and chandrabindu."""
+    if not isinstance(text, str):
+        return ""
+    text = clean_target(text)
     # Guard against two lossy Indic NLP rules:
     text = text.replace("\u0972", "\u0905\u0945")  # it would turn ॲ into ए
     text = re.sub(r":(?![\u0900-\u097f])", " ", text)  # it would turn "समय:" into "समयः"
