@@ -1,0 +1,10 @@
+indic-nlp-library==0.92
+rapidfuzz
+jiwer
+pandas
+numpy
+soundfile
+librosa
+transformers
+nbformat
+pytest
