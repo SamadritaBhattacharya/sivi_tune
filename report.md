@@ -4,7 +4,7 @@
 - **Video (model on real audio):** TBD
 - **Code:** https://github.com/SamadritaBhattacharya/sivi_tune
 
-**Status, 28 December 2026:** the original model has been scored. The training notebook is ready, but no model has been trained yet.
+**Status, 28 December 2026:** the original model and the first fine-tuned model (run B) have been scored on the same clips. Runs C and D have not started.
 `TBD` means the run has not happened. No number in this report is estimated.
 
 ## Summary
@@ -12,21 +12,22 @@
 | Model | FLEURS WER | FLEURS CER | IndicVoices WER | IndicVoices CER |
 |---|---|---|---|---|
 | A: original whisper-small | 56.8% | 25.1% | 76.9% | 47.5% |
-| B: full fine-tune | TBD | TBD | TBD | TBD |
+| **B: full fine-tune** | **32.5%** | **12.6%** | **28.6%** | **12.7%** |
 | C: B + noise and speed changes | TBD | TBD | TBD | TBD |
 | D: LoRA | TBD | TBD | TBD | TBD |
 
 WER is the share of words wrong and CER is the share of characters wrong. Lower is better.
 All rows use the anti-loop setting explained in round 3.
 
-Findings so far:
+Main findings:
 
-1. **Whisper's own text cleaner hides Hindi errors.** It deletes vowel signs, so दीन counts as a correct answer for दिन. On FLEURS it would report 38.9% WER instead of 56.8%.
-2. **The original model often gets stuck repeating itself on natural speech.** This happened in 255 of 920 IndicVoices clips.
-3. **The training data contains words that look identical but are stored differently.** Our scoring counted them as errors until we fixed it.
-4. **The training text corrects the speaker.** A fine-tuned model may learn to do the same, which matters for a language-learning product.
+1. **Fine-tuning cut WER by 24.4 points on read speech and 48.3 points on natural speech.** The 95% intervals for the change are 22.9 to 25.8 and 44.3 to 52.4 points. English did not clearly change (6.5% to 6.9%).
+2. **The model stopped looping, without any special setting.** Looping clips on IndicVoices fell from 255 to 1 of 920.
+3. **The model now prefers standard spelling over what was said.** That gives clean text, but it is a risk for a language-learning product, which needs to see the learner's mistakes. Details are in round 4.
 
-Main limitation so far: the speakers used come from only four states, so results will not represent all Hindi accents.
+Whisper's own text cleaner would have hidden much of this. It deletes vowel signs, so दीन counts as correct for दिन, and it would report 19.5% WER on FLEURS instead of 32.5%.
+
+Main limitation: the speakers used come from only four states, so results will not represent all Hindi accents.
 
 ## Progress by round
 
@@ -35,7 +36,7 @@ Main limitation so far: the speakers used come from only four states, so results
 | 1 | Prepared data, checked for leakage | Clean splits, and one scoring bug found | Done |
 | 2 | Fixed the scoring bug, chose the text column | Identical-looking words now match | Done |
 | 3 | Scored the original model (run A) | 56.8% WER on read speech, 76.9% on natural speech | Done |
-| 4 | Fine-tune (run B) | TBD | Short test passed |
+| 4 | Fine-tuned the model (run B) | 32.5% WER on read speech, 28.6% on natural speech | Done |
 | 5 | Noise and speed changes (run C), LoRA (run D) | TBD | Not started |
 | 6 | Error analysis, own recordings, demo | TBD | Not started |
 
@@ -251,28 +252,106 @@ The model invents text when there is no speech. A real product would need to det
 
 ## Round 4: fine-tuned model (run B)
 
-**Short test, done.** We trained for only 50 steps to check that training, saving and scoring work. Validation WER was 54.5% at step 25 and 51.4% at step 50.
-This is not a final result.
+All numbers come from [results/runB](results/runB). The comparison with run A is made by [scripts/compare_runs.py](scripts/compare_runs.py), on the same clips with the same settings.
 
-**Full run (3,000 steps):**
+### Training
 
-- **What we got:** TBD
-- **Bugs found and fixed:** TBD
-- **What got better than round 3:** TBD
-- **What is lacking:** TBD
+We trained all of whisper-small for 3,000 steps on 9.87 hours of speech. It took 172 minutes on one free Kaggle T4 GPU and used 8.5 GB of its memory.
+
+| Step | Training loss | Validation loss | Validation WER |
+|---|---|---|---|
+| 250 | 0.418 | 0.416 | 44.1% |
+| 500 | 0.281 | 0.332 | 36.3% |
+| 1,000 | 0.096 | **0.305** | 32.3% |
+| **2,000 (used)** | 0.017 | 0.384 | **31.9%** |
+| 3,000 | 0.002 | 0.439 | 32.3% |
+
+- **Most of the gain came in the first 1,000 steps.** After that, WER stayed between 31.9% and 32.8%.
+- **The model then started to memorise the training clips.** Training loss kept falling while validation loss rose.
+- **We kept the step with the lowest validation WER,** chosen before looking at any test score. Steps 1,000 to 3,000 are so close that the exact choice matters little.
+
+### What we got
+
+| Test | A: original | B: fine-tuned | Change (points) | 95% interval of change | Better / worse / same clips |
+|---|---|---|---|---|---|
+| FLEURS, plain | 81.9% | 32.5% | -49.4 | -59.0 to -40.6 | 396 / 8 / 14 |
+| FLEURS, anti-loop | 56.8% | 32.5% | -24.4 | -25.8 to -22.9 | 395 / 8 / 15 |
+| IndicVoices, plain | 210.5% | 28.5% | -181.9 | -210.9 to -153.8 | 824 / 25 / 71 |
+| IndicVoices, anti-loop | 76.9% | 28.6% | -48.3 | -52.4 to -44.3 | 812 / 30 / 78 |
+| FLEURS with noise (10 dB) | 65.6% | 40.9% | -24.6 | -26.3 to -22.9 | 381 / 13 / 24 |
+| FLEURS, phone quality | 59.5% | 34.8% | -24.6 | -26.6 to -22.8 | 392 / 12 / 14 |
+| FLEURS English | 6.5% | 6.9% | +0.4 | -0.1 to +1.1 | 22 / 31 / 147 |
+
+**The anti-loop rows are the fair comparison.** The plain rows also include the original model's looping, which makes the gain look larger.
+
+### What got better than round 3
+
+- **Natural speech is no longer the harder test:** 28.6% against 32.5% for read speech. Part of the reason is that the training data is also IndicVoices. FLEURS comes from a different source, so it is the stricter test of the two.
+- **Looping is nearly gone.** Plain and anti-loop now score almost the same.
+- **Wrong language is gone.** On IndicVoices, 7 clips came out mostly in Latin letters before, and none do now.
+- **Sound confusions dropped.** था → ता fell from 22 to 0 on FLEURS, and घर → गर from 12 to 0 on IndicVoices.
+- **More clips are fully correct:** 139 of 920 on IndicVoices, up from 14. On FLEURS it is still 0 of 418.
+- **Very short clips improved** from 163.6% to 48.5% WER.
+
+| Slice (anti-loop) | Clips | A | B |
+|---|---|---|---|
+| FLEURS, reference has digits | 65 | 63.5% | 41.9% |
+| FLEURS, no digits | 353 | 55.5% | 30.6% |
+| IndicVoices, read | 86 | 72.8% | 32.3% |
+| IndicVoices, speaking freely | 362 | 73.9% | 23.5% |
+| IndicVoices, conversation | 472 | 82.6% | 35.8% |
+| IndicVoices, one or two words | 175 | 163.6% | 48.5% |
+| IndicVoices, women | 414 | 76.1% | 27.9% |
+| IndicVoices, men | 506 | 77.5% | 29.2% |
+
+### Does it correct the speaker?
+
+IndicVoices also has an as-spoken transcript. In clips where both have the same number of words, we looked at the 832 places where they differ, and checked which version each model wrote.
+
+| Model wrote | A: original | B: fine-tuned |
+|---|---|---|
+| Standard word | 66 | 396 |
+| As-spoken word | 100 | 177 |
+| Neither | 666 | 259 |
+
+When the model wrote one of the two, it chose the standard word 40% of the time before training and 69% after.
+Many of these differences are only spelling (बहोत → बहुत), so this does not prove that it fixes grammar. Our own recordings with deliberate mistakes will test that directly.
 
 ### Examples: original against fine-tuned
 
-These will come from saved predictions.
+These are real saved predictions with the anti-loop setting, after our text cleaning. The reasons are our reading of the output.
 
 | Type | Correct text | Original model | Fine-tuned model | Why |
 |---|---|---|---|---|
-| Improved | TBD | TBD | TBD | TBD |
-| Improved | TBD | TBD | TBD | TBD |
-| Still fails | TBD | TBD | TBD | TBD |
-| Still fails | TBD | TBD | TBD | TBD |
-| Got worse | TBD | TBD | TBD | TBD |
-| Got worse | TBD | TBD | TBD | TBD |
+| Improved (11 errors → 0) | अच्छा से करना चाहिए सब कुछ यही सब संस्कार देना चाहिए | जो तर्रे उगघदमा जाएप च़ागे तोत्रे ड़ा | अच्छा से करना चाहिए सब कुछ यही सब संस्कार देना चाहिए | Natural speech, like the training data |
+| Improved (7 → 3) | मध्यपूर्व की गर्म जलवायु में घर उतना ज़रूरी नहीं था | मद्धे पुर्व की गर मजल्वायु में गर उतना जरूरी नहीं ता | मध्य पूर्व की गर्म जलवायू में घर उतना ज़रूरी नहीं था | घर and था are now right. What remains is one split word and one vowel length |
+| Still fails (6 → 5) | बालाघाट छतरपुर मंडला नरसिंहपुर छिंदवाड़ा | बाला गात चतर्पूर मण्डला नर्सिंपूर चिंवाडा | बाला घाट चत्तरपुर मण्डला नरसिंहपुर छिण्डवाड़ा | Place names. Closer in sound, but only one is spelled as expected |
+| Still fails (6 → 7) | ढाई सौ रुपीस पर थाली है | तो तेश्सी बखाल खाली वें | भाई तो ते सू कर खाली गएँगे | Neither model understood the clip. The new one writes real-looking Hindi that is wrong |
+| Got worse (6 → 9) | वाहन को उसी दिन तकरीबन 1200 gmt के समय पर … | वाहन को उसी दिन तक्रीबन 1200 gmt के समें पर … | वाहन को उसी दिन तक करीबन बारह सौ जी एम टी के समय पर … | Mostly a scoring effect: it writes the number and letters as Hindi words, as its training data does |
+| Got worse (4 → 7) | चालीस चालीस रुपये किलो | चाली सर तेश्वाखार्या | छालीस छालीस हर पैस्ट बात कर लें | It caught the repeated word, then invented a phrase |
+
+### When nobody speaks
+
+| Audio | Plain | Anti-loop |
+|---|---|---|
+| Silence | अच्छा अच्छा अच्छा … | इस वाली किसी के अच्छे अच्छे कुछ … |
+| White noise | अच्छा अच्छा अच्छा … | वेबा पूरी |
+| Musical chord | बी | बी |
+
+Fine-tuning did not fix this. The model still invents text. We did not add any clips without speech to the training data.
+
+### Bugs found and fixed
+
+- None in training or scoring. We recomputed every score from the saved predictions, and all seven tests match.
+
+### What is lacking
+
+- **Noise costs as much as before.** Noise adds 8.5 points of WER now and added 8.8 before. Run C adds noise to the training audio to work on this.
+- **है / हैं is still confused:** 47 times on FLEURS and 82 on IndicVoices, counting both directions.
+- **Some errors are only spelling:** यहां / यहाँ, ज़्यादा / ज्यादा. The lenient score accepts these, and gives 30.8% on FLEURS and 27.6% on IndicVoices.
+- **Numbers written as digits** are counted wrong when the model writes them as words, which hurts the FLEURS score.
+- **Conversation is the hardest natural speech,** at 35.8% WER.
+- Hinglish and learner mistakes are still not tested.
 
 ## Assumptions and limits
 

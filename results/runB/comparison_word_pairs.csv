@@ -1,0 +1,482 @@
+condition,correct,written,count a,count b
+english,in,and,6,4
+english,the,a,3,3
+english,nineteen,19,2,2
+english,schengen,shingan,2,2
+english,third,3rd,2,2
+english,sintra,centra,1,2
+english,travellers,travelers,2,2
+english,bennet,bennett,2,2
+english,seventeen,17,2,2
+english,harbour,harbor,2,2
+english,travelling,traveling,2,2
+english,theatre,theater,2,2
+english,danielle,daniel,2,2
+english,cuomo,qomo,2,2
+english,schengen,xianjian,0,2
+english,littoral,latoral,0,2
+english,mi,miles,2,2
+english,kundalini,kadali,0,2
+english,tracking,trafficking,2,2
+english,twelve,12,2,2
+english,fisichella,fisicella,1,2
+english,us,s,1,2
+english,km,kilometers,2,2
+english,capital,capitol,2,2
+english,and,in,1,2
+english,3,to,1,1
+english,sie,safe,0,1
+english,marianas,s,1,1
+english,through,for,1,1
+english,theories,things,1,1
+english,nyiragongo,nairogyanguo,0,1
+english,others,other,1,1
+english,twentieth,20th,1,1
+english,dunlap,dinelab,0,1
+english,use,loose,1,1
+english,prides,prize,0,1
+english,year,years,1,1
+english,high,hot,1,1
+english,35mm,millimeter,0,1
+english,act,acts,0,1
+english,splendours,splencherous,0,1
+english,sintra,cintra,2,1
+english,savanna,savannah,1,1
+english,s,is,1,1
+english,sie,say,1,0
+english,dunlap,broad,1,0
+english,serve,service,1,0
+english,nyiragongo,gango,1,0
+english,schengen,shenzhen,2,0
+english,kundalini,kodali,2,0
+english,broadsides,sides,1,0
+english,word,s,1,0
+english,2,two,1,0
+english,splendours,is,1,0
+fleurs anti_loop,हैं,है,72,44
+fleurs anti_loop,के,की,19,13
+fleurs anti_loop,हालांकि,कि,1,11
+fleurs anti_loop,यहां,यहाँ,0,10
+fleurs anti_loop,यह,या,6,10
+fleurs anti_loop,ज़्यादा,ज्यादा,2,9
+fleurs anti_loop,की,के,9,9
+fleurs anti_loop,यह,ये,12,8
+fleurs anti_loop,की,कि,6,8
+fleurs anti_loop,काफी,काफ़ी,0,7
+fleurs anti_loop,कि,की,22,7
+fleurs anti_loop,न,ना,2,7
+fleurs anti_loop,वे,वह,0,7
+fleurs anti_loop,जहां,जहाँ,0,6
+fleurs anti_loop,वहीं,वही,4,5
+fleurs anti_loop,तेज़,तेज,4,5
+fleurs anti_loop,बोडा,बोड़ा,1,4
+fleurs anti_loop,अफ़्रीका,अफ्रिका,1,4
+fleurs anti_loop,गंभीर,गम्भीर,0,4
+fleurs anti_loop,30,तीस,1,4
+fleurs anti_loop,ज़्यादातर,ज्यादातर,0,4
+fleurs anti_loop,जिसमें,जिसमे,0,4
+fleurs anti_loop,चांद,चाँध,0,4
+fleurs anti_loop,70,सत्तर,0,4
+fleurs anti_loop,सिरे,शिरे,2,4
+fleurs anti_loop,पृथ्वी,प्रित्वी,2,4
+fleurs anti_loop,स्वीकार,स्विकार,1,4
+fleurs anti_loop,घोषणा,घोशना,0,4
+fleurs anti_loop,दक्षिण,दक्षिन,5,4
+fleurs anti_loop,1963,सट,0,3
+fleurs anti_loop,महिलाएं,महिलाएँ,0,3
+fleurs anti_loop,नागरिकों,नाग्रिकों,0,3
+fleurs anti_loop,हालांकि,हालाँकि,0,3
+fleurs anti_loop,मार्ग,मार्क,1,3
+fleurs anti_loop,हानि,हानी,3,3
+fleurs anti_loop,पहुंच,पहुँच,0,3
+fleurs anti_loop,है,हैं,23,3
+fleurs anti_loop,कंपनी,कम्पनी,0,3
+fleurs anti_loop,लोगों,लोग,3,3
+fleurs anti_loop,ओर,और,6,3
+fleurs anti_loop,हालांकि,की,8,2
+fleurs anti_loop,सलाह,सला,5,1
+fleurs anti_loop,सबसे,से,10,1
+fleurs anti_loop,जिसमें,में,11,1
+fleurs anti_loop,तरह,तरा,13,1
+fleurs anti_loop,छोटी,चोटी,7,1
+fleurs anti_loop,द्वारा,दूरा,6,0
+fleurs anti_loop,इसमें,में,5,0
+fleurs anti_loop,यहूदी,यहुदी,6,0
+fleurs anti_loop,थे,ते,7,0
+fleurs anti_loop,तौर,तोर,8,0
+fleurs anti_loop,की,कितरा,5,0
+fleurs anti_loop,उपयोग,उप्योग,7,0
+fleurs anti_loop,देशों,देशो,5,0
+fleurs anti_loop,उन्हें,उने,7,0
+fleurs anti_loop,दिए,दिये,5,0
+fleurs anti_loop,लोगों,लोगो,8,0
+fleurs anti_loop,लिए,लिये,7,0
+fleurs anti_loop,सभी,सबी,5,0
+fleurs anti_loop,इस्तेमाल,इस्तमाल,6,0
+fleurs anti_loop,थी,ती,9,0
+fleurs anti_loop,समय,समें,6,0
+fleurs anti_loop,बड़ी,बडी,8,0
+fleurs anti_loop,पूरी,पुरी,5,0
+fleurs anti_loop,आमतौर,तोर,5,0
+fleurs anti_loop,कई,कैई,5,0
+fleurs anti_loop,था,ता,22,0
+fleurs anti_loop,अक्सर,अकसर,7,0
+fleurs anti_loop,रात,राद,5,0
+fleurs anti_loop,सामान,समान,6,0
+fleurs noise 10dB,हैं,है,56,41
+fleurs noise 10dB,के,की,14,20
+fleurs noise 10dB,ने,में,5,12
+fleurs noise 10dB,हालांकि,कि,0,10
+fleurs noise 10dB,की,के,6,9
+fleurs noise 10dB,यहां,यहाँ,1,9
+fleurs noise 10dB,यह,ये,12,8
+fleurs noise 10dB,की,कि,5,8
+fleurs noise 10dB,वे,वह,0,8
+fleurs noise 10dB,काफी,काफ़ी,0,7
+fleurs noise 10dB,न,ना,3,7
+fleurs noise 10dB,ज़्यादा,ज्यादा,0,6
+fleurs noise 10dB,कि,की,15,6
+fleurs noise 10dB,यह,या,3,6
+fleurs noise 10dB,वहीं,वही,4,5
+fleurs noise 10dB,जहां,जहाँ,1,5
+fleurs noise 10dB,ज़्यादातर,ज्यादातर,0,5
+fleurs noise 10dB,की,भी,2,5
+fleurs noise 10dB,है,हैं,21,5
+fleurs noise 10dB,दक्षिण,दक्षिन,3,5
+fleurs noise 10dB,बोडा,बोड़ा,0,4
+fleurs noise 10dB,हालांकि,की,8,4
+fleurs noise 10dB,है,हे,0,4
+fleurs noise 10dB,पुरुषों,पुर्षों,0,4
+fleurs noise 10dB,ने,नहीं,0,4
+fleurs noise 10dB,पृथ्वी,प्रित्वी,0,4
+fleurs noise 10dB,स्वीकार,स्विकार,2,4
+fleurs noise 10dB,डिज़ाइन,डिजाइन,0,4
+fleurs noise 10dB,1963,सट,0,3
+fleurs noise 10dB,शुरू,शरूक,0,3
+fleurs noise 10dB,वीज़ा,विजा,1,3
+fleurs noise 10dB,ग्रीनलैंड,लैंड,0,3
+fleurs noise 10dB,तेज़,तेज,2,3
+fleurs noise 10dB,में,ने,9,3
+fleurs noise 10dB,लोगों,लोग,1,3
+fleurs noise 10dB,पर,कर,4,3
+fleurs noise 10dB,सिरे,शिरे,1,3
+fleurs noise 10dB,शुरुआत,शुरूआत,0,3
+fleurs noise 10dB,नक्शा,नक्षा,2,3
+fleurs noise 10dB,सलाह,सलाल,0,3
+fleurs noise 10dB,के,कि,6,2
+fleurs noise 10dB,ओर,और,5,2
+fleurs noise 10dB,सलाह,सला,5,1
+fleurs noise 10dB,जिनमें,में,4,1
+fleurs noise 10dB,लगता,लखता,4,1
+fleurs noise 10dB,यहूदी,यहुदी,5,0
+fleurs noise 10dB,थे,ते,9,0
+fleurs noise 10dB,तौर,तोर,6,0
+fleurs noise 10dB,की,कितरा,5,0
+fleurs noise 10dB,सबसे,से,11,0
+fleurs noise 10dB,देशों,देशो,6,0
+fleurs noise 10dB,उन्हें,उने,6,0
+fleurs noise 10dB,काफी,कापी,4,0
+fleurs noise 10dB,बीच,भीज,4,0
+fleurs noise 10dB,लोगों,लोगो,4,0
+fleurs noise 10dB,जो,तो,6,0
+fleurs noise 10dB,सभी,सबी,4,0
+fleurs noise 10dB,जिसमें,में,6,0
+fleurs noise 10dB,थी,ती,6,0
+fleurs noise 10dB,तरह,तरा,9,0
+fleurs noise 10dB,बड़ी,बडी,6,0
+fleurs noise 10dB,आमतौर,तोर,4,0
+fleurs noise 10dB,कई,कैई,5,0
+fleurs noise 10dB,था,ता,18,0
+fleurs noise 10dB,बीच,भीच,5,0
+fleurs noise 10dB,छोटी,चोटी,7,0
+fleurs noise 10dB,रात,राद,4,0
+fleurs noise 10dB,रूप,रुब,5,0
+fleurs phone,हैं,है,74,49
+fleurs phone,के,की,18,14
+fleurs phone,यह,ये,11,12
+fleurs phone,हालांकि,कि,0,11
+fleurs phone,यहां,यहाँ,1,10
+fleurs phone,यह,या,6,10
+fleurs phone,की,के,5,8
+fleurs phone,वे,वह,0,8
+fleurs phone,काफी,काफ़ी,0,7
+fleurs phone,न,ना,2,7
+fleurs phone,जहां,जहाँ,0,6
+fleurs phone,वहीं,वही,4,5
+fleurs phone,यह,यहाँ,0,5
+fleurs phone,कि,की,18,5
+fleurs phone,है,हैं,22,5
+fleurs phone,70,सत्तर,0,5
+fleurs phone,पार्क,पार,4,5
+fleurs phone,की,कि,2,5
+fleurs phone,गंभीर,गम्भीर,0,4
+fleurs phone,बोडा,बोरा,0,4
+fleurs phone,वेबसाइट,वेपसाइड,0,4
+fleurs phone,ज़्यादातर,ज्यादातर,0,4
+fleurs phone,ज़्यादा,ज्यादा,1,4
+fleurs phone,ये,यह,3,4
+fleurs phone,तेज़,तेज,3,4
+fleurs phone,सिरे,शिरे,1,4
+fleurs phone,घोषणा,घोशना,0,4
+fleurs phone,महिलाएं,महिलाएँ,0,3
+fleurs phone,अफ़्रीका,अफ्रिका,0,3
+fleurs phone,वीज़ा,विजा,1,3
+fleurs phone,परिणामस्वरूप,स्वरूप,1,3
+fleurs phone,सामाजिक,समाजिक,2,3
+fleurs phone,400,सौ,0,3
+fleurs phone,जिसमें,जिसमे,0,3
+fleurs phone,पहुंच,पहुँच,0,3
+fleurs phone,कंपनी,कम्पनी,0,3
+fleurs phone,लोगों,लोग,2,3
+fleurs phone,ओर,और,3,3
+fleurs phone,केंद्रीय,केंद्रिय,0,3
+fleurs phone,यूरोप,यूर्प,0,3
+fleurs phone,हालांकि,की,9,2
+fleurs phone,शुरू,सुरू,5,2
+fleurs phone,तरह,तरा,16,2
+fleurs phone,शामिल,सामिल,6,2
+fleurs phone,इसमें,में,7,1
+fleurs phone,थे,ते,9,1
+fleurs phone,तौर,तोर,8,1
+fleurs phone,सलाह,सला,5,1
+fleurs phone,के,कि,5,1
+fleurs phone,यहूदी,यहुदी,5,0
+fleurs phone,उपयोग,उप्योग,6,0
+fleurs phone,सबसे,से,9,0
+fleurs phone,उन्हें,उने,6,0
+fleurs phone,किया,की,4,0
+fleurs phone,दौरान,दोरान,5,0
+fleurs phone,लोगों,लोगो,7,0
+fleurs phone,क्योंकि,कि,4,0
+fleurs phone,लिए,लिये,4,0
+fleurs phone,जिसमें,में,9,0
+fleurs phone,इस्तेमाल,इस्तमाल,5,0
+fleurs phone,थी,ती,7,0
+fleurs phone,समय,समें,6,0
+fleurs phone,बड़ी,बडी,7,0
+fleurs phone,पहाड़ी,पहाडी,5,0
+fleurs phone,पूरी,पुरी,6,0
+fleurs phone,कई,कैई,6,0
+fleurs phone,था,ता,21,0
+fleurs phone,सामान,समान,4,0
+fleurs phone,बीच,भीच,5,0
+fleurs phone,छोटी,चोटी,5,0
+fleurs phone,रात,राद,7,0
+fleurs phone,रूप,रुब,5,0
+fleurs phone,सिस्टम,सिस्तम,4,0
+fleurs plain,हैं,है,68,44
+fleurs plain,के,की,18,13
+fleurs plain,हालांकि,कि,1,11
+fleurs plain,यहां,यहाँ,0,10
+fleurs plain,यह,या,6,10
+fleurs plain,ज़्यादा,ज्यादा,1,9
+fleurs plain,की,के,6,9
+fleurs plain,यह,ये,12,8
+fleurs plain,की,कि,5,8
+fleurs plain,काफी,काफ़ी,0,7
+fleurs plain,कि,की,21,7
+fleurs plain,न,ना,2,7
+fleurs plain,वे,वह,0,7
+fleurs plain,जहां,जहाँ,0,6
+fleurs plain,वहीं,वही,4,5
+fleurs plain,तेज़,तेज,4,5
+fleurs plain,बोडा,बोड़ा,0,4
+fleurs plain,अफ़्रीका,अफ्रिका,1,4
+fleurs plain,गंभीर,गम्भीर,0,4
+fleurs plain,30,तीस,1,4
+fleurs plain,ज़्यादातर,ज्यादातर,0,4
+fleurs plain,जिसमें,जिसमे,0,4
+fleurs plain,चांद,चाँध,0,4
+fleurs plain,70,सत्तर,0,4
+fleurs plain,सिरे,शिरे,2,4
+fleurs plain,पृथ्वी,प्रित्वी,2,4
+fleurs plain,स्वीकार,स्विकार,1,4
+fleurs plain,घोषणा,घोशना,0,4
+fleurs plain,दक्षिण,दक्षिन,5,4
+fleurs plain,1963,सट,0,3
+fleurs plain,महिलाएं,महिलाएँ,0,3
+fleurs plain,नागरिकों,नाग्रिकों,0,3
+fleurs plain,हालांकि,हालाँकि,0,3
+fleurs plain,मार्ग,मार्क,1,3
+fleurs plain,हानि,हानी,3,3
+fleurs plain,पहुंच,पहुँच,0,3
+fleurs plain,है,हैं,18,3
+fleurs plain,कंपनी,कम्पनी,0,3
+fleurs plain,लोगों,लोग,2,3
+fleurs plain,ओर,और,6,3
+fleurs plain,हालांकि,की,7,2
+fleurs plain,सलाह,सला,5,1
+fleurs plain,सबसे,से,9,1
+fleurs plain,जिसमें,में,9,1
+fleurs plain,तरह,तरा,13,1
+fleurs plain,छोटी,चोटी,7,1
+fleurs plain,द्वारा,दूरा,5,0
+fleurs plain,इसमें,में,5,0
+fleurs plain,यहूदी,यहुदी,6,0
+fleurs plain,थे,ते,8,0
+fleurs plain,तौर,तोर,8,0
+fleurs plain,की,कितरा,5,0
+fleurs plain,है,तो,6,0
+fleurs plain,उपयोग,उप्योग,6,0
+fleurs plain,देशों,देशो,5,0
+fleurs plain,उन्हें,उने,8,0
+fleurs plain,है,आ,5,0
+fleurs plain,है,अपने,7,0
+fleurs plain,लोगों,लोगो,8,0
+fleurs plain,लिए,लिये,7,0
+fleurs plain,सभी,सबी,5,0
+fleurs plain,और,अगर,6,0
+fleurs plain,थी,ती,7,0
+fleurs plain,इस्तेमाल,इस्तमाल,5,0
+fleurs plain,समय,समें,6,0
+fleurs plain,बड़ी,बडी,7,0
+fleurs plain,पूरी,पुरी,5,0
+fleurs plain,आमतौर,तोर,5,0
+fleurs plain,कई,कैई,5,0
+fleurs plain,था,ता,22,0
+fleurs plain,अक्सर,अकसर,7,0
+fleurs plain,रात,राद,5,0
+indicvoices anti_loop,हैं,है,43,44
+indicvoices anti_loop,है,हैं,101,38
+indicvoices anti_loop,वह,वो,6,31
+indicvoices anti_loop,यह,ये,12,19
+indicvoices anti_loop,ये,यह,10,13
+indicvoices anti_loop,पर,पे,14,12
+indicvoices anti_loop,के,की,2,11
+indicvoices anti_loop,हज़ार,हजार,1,11
+indicvoices anti_loop,पे,पर,0,10
+indicvoices anti_loop,की,कि,2,10
+indicvoices anti_loop,वो,वह,0,9
+indicvoices anti_loop,हजार,हज़ार,0,9
+indicvoices anti_loop,में,मैं,4,8
+indicvoices anti_loop,की,के,8,8
+indicvoices anti_loop,न,ना,5,8
+indicvoices anti_loop,ख़र्च,खर्च,1,7
+indicvoices anti_loop,पौधा,पोधा,2,7
+indicvoices anti_loop,थीं,थी,2,7
+indicvoices anti_loop,होती,होता,5,7
+indicvoices anti_loop,कि,की,8,6
+indicvoices anti_loop,हॉकी,हौकी,0,5
+indicvoices anti_loop,जीरो,ज़ीरो,0,5
+indicvoices anti_loop,ना,न,0,5
+indicvoices anti_loop,कर,के,0,5
+indicvoices anti_loop,वहां,वहाँ,0,5
+indicvoices anti_loop,वीडियो,वीडियों,0,5
+indicvoices anti_loop,साथ,साथी,0,5
+indicvoices anti_loop,आवाज़,आवाज,1,4
+indicvoices anti_loop,फ़ोन,फोन,0,4
+indicvoices anti_loop,जी,ठीक,0,4
+indicvoices anti_loop,सौ,सब,1,4
+indicvoices anti_loop,फ़िर,फिर,3,4
+indicvoices anti_loop,पेड़,पेर,4,4
+indicvoices anti_loop,उस,उसमें,0,4
+indicvoices anti_loop,हो,हूँ,1,4
+indicvoices anti_loop,घूस,घुस,0,4
+indicvoices anti_loop,लोन,लौन,0,4
+indicvoices anti_loop,तीस,तीन,0,4
+indicvoices anti_loop,सब,सबसे,0,4
+indicvoices anti_loop,जीविकोपार्जन,पार्जन,0,4
+indicvoices anti_loop,कि,के,7,3
+indicvoices anti_loop,उससे,उसे,6,3
+indicvoices anti_loop,मैं,में,6,3
+indicvoices anti_loop,हमको,को,6,2
+indicvoices anti_loop,है,वो,6,2
+indicvoices anti_loop,बात,बाद,7,1
+indicvoices anti_loop,बीमा,भीमा,5,1
+indicvoices anti_loop,भारत,बारत,7,1
+indicvoices anti_loop,आप,अप,12,0
+indicvoices anti_loop,अच्छा,अच्छ,7,0
+indicvoices anti_loop,दो,2,8,0
+indicvoices anti_loop,थे,ते,6,0
+indicvoices anti_loop,जी,भी,5,0
+indicvoices anti_loop,जगह,जगा,8,0
+indicvoices anti_loop,चाहिए,है,10,0
+indicvoices anti_loop,बच्चों,बच्छो,8,0
+indicvoices anti_loop,हाँ,हा,6,0
+indicvoices anti_loop,हाँ,अग,6,0
+indicvoices anti_loop,क्योंकि,कि,8,0
+indicvoices anti_loop,घर,गर,12,0
+indicvoices anti_loop,और,अगर,7,0
+indicvoices anti_loop,कहीं,कही,6,0
+indicvoices anti_loop,थी,ती,8,0
+indicvoices anti_loop,छः,चे,7,0
+indicvoices anti_loop,ठीक,तीक,5,0
+indicvoices anti_loop,चाहिए,हैं,10,0
+indicvoices anti_loop,लोन,लों,6,0
+indicvoices anti_loop,दो,तो,7,0
+indicvoices anti_loop,बैंक,बेंक,7,0
+indicvoices anti_loop,था,ता,9,0
+indicvoices plain,हैं,है,34,45
+indicvoices plain,है,हैं,86,39
+indicvoices plain,वह,वो,6,31
+indicvoices plain,यह,ये,8,19
+indicvoices plain,ये,यह,11,13
+indicvoices plain,पर,पे,10,12
+indicvoices plain,के,की,2,11
+indicvoices plain,हज़ार,हजार,0,11
+indicvoices plain,पे,पर,0,10
+indicvoices plain,की,कि,3,10
+indicvoices plain,वो,वह,0,9
+indicvoices plain,हजार,हज़ार,0,9
+indicvoices plain,में,मैं,3,8
+indicvoices plain,की,के,7,8
+indicvoices plain,न,ना,3,8
+indicvoices plain,ख़र्च,खर्च,0,7
+indicvoices plain,पौधा,पोधा,0,7
+indicvoices plain,थीं,थी,1,7
+indicvoices plain,होती,होता,5,7
+indicvoices plain,कि,की,9,6
+indicvoices plain,हॉकी,हौकी,0,5
+indicvoices plain,जीरो,ज़ीरो,0,5
+indicvoices plain,ना,न,0,5
+indicvoices plain,कर,के,0,5
+indicvoices plain,वहां,वहाँ,0,5
+indicvoices plain,वीडियो,वीडियों,0,5
+indicvoices plain,साथ,साथी,0,5
+indicvoices plain,आवाज़,आवाज,0,4
+indicvoices plain,फ़ोन,फोन,0,4
+indicvoices plain,जी,ठीक,0,4
+indicvoices plain,सौ,सब,1,4
+indicvoices plain,फ़िर,फिर,1,4
+indicvoices plain,पेड़,पेर,4,4
+indicvoices plain,उस,उसमें,0,4
+indicvoices plain,हो,हूँ,1,4
+indicvoices plain,घूस,घुस,0,4
+indicvoices plain,लोन,लौन,0,4
+indicvoices plain,तीस,तीन,0,4
+indicvoices plain,सब,सबसे,0,4
+indicvoices plain,जीविकोपार्जन,पार्जन,0,4
+indicvoices plain,मैं,में,10,3
+indicvoices plain,था,तो,8,1
+indicvoices plain,के,तो,13,1
+indicvoices plain,है,तो,46,1
+indicvoices plain,सब,तो,13,1
+indicvoices plain,से,तो,13,1
+indicvoices plain,ठीक,तो,8,0
+indicvoices plain,आप,अप,14,0
+indicvoices plain,अच्छा,अच्छ,10,0
+indicvoices plain,दो,2,8,0
+indicvoices plain,नहीं,तो,13,0
+indicvoices plain,में,तो,22,0
+indicvoices plain,मतलब,तो,8,0
+indicvoices plain,रहे,तो,8,0
+indicvoices plain,और,तो,17,0
+indicvoices plain,चाहिए,है,9,0
+indicvoices plain,है,आ,10,0
+indicvoices plain,कि,तो,11,0
+indicvoices plain,कुछ,तो,8,0
+indicvoices plain,क्या,अदर,10,0
+indicvoices plain,जो,तो,12,0
+indicvoices plain,भी,तो,17,0
+indicvoices plain,है,अगर,19,0
+indicvoices plain,घर,गर,12,0
+indicvoices plain,और,अगर,17,0
+indicvoices plain,थी,ती,8,0
+indicvoices plain,हैं,तो,38,0
+indicvoices plain,बहुत,तो,9,0
+indicvoices plain,चाहिए,हैं,9,0
+indicvoices plain,हम,तो,10,0
+indicvoices plain,दो,तो,13,0
+indicvoices plain,था,ता,8,0
+indicvoices plain,कर,तो,13,0
+indicvoices plain,हो,तो,8,0
