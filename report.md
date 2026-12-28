@@ -1,11 +1,14 @@
 # Improving Hindi Speech-to-Text by Fine-tuning Whisper
 
-- **Notebook:** TBD
-- **Video (model on real audio):** TBD
+- **Notebook:** https://www.kaggle.com/code/samadrita163/sivitune-train
+- **Video (model on real audio):** https://youtu.be/GlPTj-1KAk0
 - **Code:** https://github.com/SamadritaBhattacharya/sivi_tune
 
-**Status, 28 December 2026:** the original model and the first fine-tuned model (run B) have been scored on the same clips. Two more planned runs (noise training and LoRA) were not done, for lack of time.
-`TBD` means not done yet. No number in this report is estimated.
+**Goal:** take an open-source speech-to-text model, fine-tune it on Hindi with a free GPU, and show where it improves, where it still fails, and why.
+
+Every score in this report comes from a saved run. None is estimated.
+
+**Contents:** [Summary](#summary) · [Progress by round](#progress-by-round) · [Research and choices](#research-and-choices) · [Round 1: data](#round-1-preparing-the-data) · [Bugs and traps](#bugs-and-traps) · [Round 2: scoring](#round-2-what-got-better-and-what-is-still-lacking) · [Round 3: original model](#round-3-original-model-run-a) · [Round 4: fine-tuned model](#round-4-fine-tuned-model-run-b) · [Round 5: not run](#round-5-planned-but-not-run) · [Round 6: scripted test and demo](#round-6-scripted-sentences-and-demo) · [Edge cases](#edge-cases-covered) · [Assumptions and limits](#assumptions-and-limits) · [Next steps](#with-two-more-weeks) · [Code and how to run it](#code-and-how-to-run-it) · [Sources](#sources)
 
 ## Summary
 
@@ -21,9 +24,11 @@ Main findings:
 
 1. **Fine-tuning cut WER by 24.4 points on read speech and 48.3 points on natural speech.** The 95% intervals for the change are 22.9 to 25.8 and 44.3 to 52.4 points. English did not clearly change (6.5% to 6.9%).
 2. **The model stopped looping, without any special setting.** Looping clips on IndicVoices fell from 255 to 1 of 920.
-3. **The model now prefers standard spelling over what was said.** That gives clean text, but it is a risk for a language-learning product, which needs to see the learner's mistakes. Details are in round 4.
+3. **The model tidies spelling, but we did not see it fix grammar.** It now prefers standard spellings (बहोत → बहुत). In 6 sentences with deliberate grammar mistakes, it corrected none. This matters for a language-learning product, which needs to see the learner's mistakes. The test is small and uses an AI voice, so it is a first sign, not proof.
 
-Whisper's own text cleaner would have hidden much of this. It deletes vowel signs, so दीन counts as correct for दिन, and it would report 19.5% WER on FLEURS instead of 32.5%.
+**Outside check:** the Whisper paper reports 38.4% WER for whisper-small on FLEURS Hindi. Our run of the original model, scored with Whisper's own text cleaner, gives 38.9%. So our baseline is in line with the published one.
+
+We do not use that cleaner for our main scores, because it hides real errors. It deletes vowel signs, so दीन counts as correct for दिन, and it would report 19.5% WER on FLEURS instead of 32.5%.
 
 Main limitation: the speakers used come from only four states, so results will not represent all Hindi accents.
 
@@ -36,21 +41,54 @@ Main limitation: the speakers used come from only four states, so results will n
 | 3 | Scored the original model (run A) | 56.8% WER on read speech, 76.9% on natural speech | Done |
 | 4 | Fine-tuned the model (run B) | 32.5% WER on read speech, 28.6% on natural speech | Done |
 | 5 | Noise and speed changes (run C), LoRA (run D) | None | Not done, for lack of time |
-| 6 | Own recordings and demo | TBD | In progress |
+| 6 | Scripted sentences and demo | 8.7% WER on 22 AI-voice clips (original: 40.5%), and a working demo | Done |
 
-## Main choices
+## Research and choices
 
-**Model: `openai/whisper-small`.** It fits a free GPU, is easy to fine-tune, and has clear room to improve on Hindi.
-Models built for Hindi, such as AI4Bharat IndicConformer, are likely stronger. We chose Whisper to show what fine-tuning changes.
+### Why Hindi is weak in Whisper
 
-**Data**
+The Whisper paper lists only **12 hours** of Hindi transcription in its training data, against **5,438 hours** of Hindi speech translated into English.
+This probably explains two things we saw in the original model: weak Hindi spelling, and Hindi speech that sometimes came out in English. It also suggested that about 10 hours of good Hindi could make a clear difference.
 
-| Use | Dataset | Why |
+### Which model?
+
+| Model | Size | Licence | For | Against |
+|---|---|---|---|---|
+| **openai/whisper-small (chosen)** | 244M | Apache 2.0 | Fits a free GPU, well documented, clear room to improve on Hindi | Weak on Hindi at the start, and can loop |
+| openai/whisper-large-v2 | 1,550M | Apache 2.0 | Better at Hindi: 21.5% WER in the paper, against 38.4% for small | Too heavy for full fine-tuning on a free GPU in our time |
+| ai4bharat/indic-conformer-600m-multilingual | 600M | MIT | Built for 22 Indian languages | Already trained for Hindi, so it would show less about what fine-tuning changes |
+| facebook/mms-1b-all | 1,000M | CC BY-NC 4.0 | Covers over 1,000 languages | Its licence does not allow commercial use |
+
+A Hindi-specialised model such as IndicConformer is likely stronger than ours. We did not test it.
+We also avoided Whisper checkpoints that were already tuned on Hindi, because then the gain would not be ours to measure.
+
+### Which data?
+
+| Use | Dataset | Licence | Why |
+|---|---|---|---|
+| Training and validation | AI4Bharat IndicVoices, Hindi | CC BY 4.0 | Real speech from many speakers, mostly unscripted |
+| Test 1 | FLEURS Hindi, 418 clips | CC BY 4.0 | Public read-speech test, from a different source |
+| Test 2 | IndicVoices, 920 clips from speakers kept out of training | CC BY 4.0 | Natural speech |
+| Test 3 | 22 scripted sentences in an AI voice | Made by us | Hinglish, numbers and deliberate mistakes. Not real speech, so it is reported separately |
+
+### How we trained
+
+| Setting | Value | Why |
 |---|---|---|
-| Training and validation | AI4Bharat IndicVoices, Hindi | Real speech from many speakers, mostly unscripted |
-| Test 1 | FLEURS Hindi, 418 clips | Public read-speech test, from a different source |
-| Test 2 | IndicVoices speakers kept out of training | Natural speech |
-| Test 3 | 20-30 own recordings, not made yet | Hinglish and learner mistakes |
+| Method | Full fine-tune: all weights are trained | The clearest test of what fine-tuning can do |
+| Steps and batch size | 3,000 steps, 16 clips each | About 9.6 passes over the data |
+| Learning rate | 1e-5, after 500 warm-up steps | A low rate, so the model does not forget what it knows |
+| Memory saving | Mixed precision and gradient checkpointing | Keeps training within a free T4 GPU |
+| Checks | Validation WER every 250 steps, best model kept | Stops us from keeping an over-trained model |
+| Safety | Progress copied to Hugging Face every 250 steps | A stopped Kaggle session loses little |
+| Random seed | 42 | The same split and test clips every time |
+
+### How we measured
+
+- **WER and CER** for both models, on the same clips, with the same decoding settings and the same text cleaning.
+- **95% intervals** by resampling whole speakers (IndicVoices) or whole sentences (FLEURS). Comparisons between the models are paired.
+- **Three ways of scoring:** strict (the main score), lenient (accepts common spelling variants), and Whisper's own cleaner (only to show the gap and compare with the paper).
+- **Every prediction is saved** in [results](results), so anyone can recompute the scores.
 
 ## Round 1: preparing the data
 
@@ -246,7 +284,7 @@ The model invents text when there is no speech. A real product would need to det
 ### What is lacking
 
 - The anti-loop setting partly relies on random retries, so another random seed could change those clips slightly.
-- We have not tested our own recordings, Hinglish or learner mistakes yet.
+- Hinglish and learner mistakes were not tested in this round. Round 6 covers them.
 
 ## Round 4: fine-tuned model (run B)
 
@@ -302,6 +340,29 @@ We trained all of whisper-small for 3,000 steps on 9.87 hours of speech. It took
 | IndicVoices, women | 414 | 76.1% | 27.9% |
 | IndicVoices, men | 506 | 77.5% | 29.2% |
 
+### How the scoring choice changes the picture
+
+The same fine-tuned predictions on FLEURS, scored three ways:
+
+| Scoring | A: original | B: fine-tuned |
+|---|---|---|
+| Strict (our main score) | 56.8% | 32.5% |
+| Lenient | 56.0% | 30.8% |
+| Whisper's own cleaner | 38.9% | 19.5% |
+
+With Whisper's cleaner, our small model scores 19.5%. The paper reports 21.5% for whisper-large-v2, a model about six times larger. This is only a rough comparison, because we did not run large-v2 ourselves.
+
+### Speed and size
+
+| | A: original | B: fine-tuned |
+|---|---|---|
+| Parameters | 241.7M | 241.7M |
+| GPU memory while transcribing | 1.7 GB | 1.7 to 1.8 GB |
+| Time per second of audio, FLEURS | 0.055 s | 0.022 s |
+| Time per second of audio, IndicVoices | 0.132 s | 0.046 s |
+
+Measured on a Kaggle T4 GPU, 16 clips at a time, with the anti-loop setting. The size is the same, but the fine-tuned model is faster because it rarely loops, so it writes less text and needs fewer retries.
+
 ### Does it correct the speaker?
 
 IndicVoices also has an as-spoken transcript. In clips where both have the same number of words, we looked at the 832 places where they differ, and checked which version each model wrote.
@@ -313,7 +374,7 @@ IndicVoices also has an as-spoken transcript. In clips where both have the same 
 | Neither | 666 | 259 |
 
 When the model wrote one of the two, it chose the standard word 40% of the time before training and 69% after.
-Many of these differences are only spelling (बहोत → बहुत), so this does not prove that it fixes grammar. Our own recordings with deliberate mistakes will test that directly.
+Many of these differences are only spelling (बहोत → बहुत), so this does not prove that it fixes grammar. Round 6 tests that directly.
 
 ### Examples: original against fine-tuned
 
@@ -349,20 +410,126 @@ Fine-tuning did not fix this. The model still invents text. We did not add any c
 - **Some errors are only spelling:** यहां / यहाँ, ज़्यादा / ज्यादा. The lenient score accepts these, and gives 30.8% on FLEURS and 27.6% on IndicVoices.
 - **Numbers written as digits** are counted wrong when the model writes them as words, which hurts the FLEURS score.
 - **Conversation is the hardest natural speech,** at 35.8% WER.
-- Hinglish and learner mistakes are still not tested.
+- Hinglish and learner mistakes were not tested in this round. Round 6 covers them.
+
+## Round 5: planned but not run
+
+| Run | What it would test | Why it matters |
+|---|---|---|
+| C: training with noise and speed changes | Whether the model copes better with bad audio | Noise costs as much after fine-tuning as before |
+| D: LoRA, which trains only a small part of the model | How much accuracy is lost by training less | Cheaper training and smaller files |
+
+Run B alone took almost 3 hours to train, so neither fitted before the deadline. We used the time for error analysis and the demo instead.
+
+## Round 6: scripted sentences and demo
+
+We wrote 22 short sentences to test what the public datasets do not cover: Hinglish, numbers and deliberate grammar mistakes.
+**They are spoken by an AI voice (Microsoft neural voices, one female and one male), not by people.** The two noisy clips have simulated noise at 10 dB.
+AI speech is clear and slow, so these scores are much better than real speech would give. The real-speech results are in rounds 3 and 4.
+
+Every prediction is in [results/own/predictions_own.csv](results/own/predictions_own.csv).
+
+| Type | Clips | A: original WER | B: fine-tuned WER |
+|---|---|---|---|
+| **All** | **22** | **40.5%** | **8.7%** |
+| Normal | 4 | 38.5% | 7.7% |
+| Hinglish | 5 | 44.4% | 11.1% |
+| Grammar mistakes | 6 | 20.7% | 6.9% |
+| Numbers | 2 | 41.7% | 8.3% |
+| Name | 1 | 42.9% | 0% |
+| Very short | 2 | 100% | 0% |
+| Noise | 2 | 61.5% | 15.4% |
+
+Fully correct clips rose from 3 to 12 of 22. Most groups have only a few clips, so only the overall row says much.
+
+### Does it keep a learner's mistakes?
+
+The 6 sentences contain 8 deliberately wrong words. The fine-tuned model wrote 7 of them exactly as spoken, misheard 1, and corrected none. The original model did the same.
+
+| Said, with the mistake | Correct grammar | Fine-tuned model | Result |
+|---|---|---|---|
+| मेरा बहन स्कूल जाता है | मेरी बहन स्कूल जाती है | मेरा बहन स्कूल जाता है | Kept |
+| उसने खाना खाया हूँ | उसने खाना खाया है | उसने खाना खाया हूँ | Kept |
+| वह लड़की बहुत अच्छा गाता है | … गाती है | वह लड़की बहुत अच्छा दाता है | Misheard, but the wrong ending (-ता) was kept |
+
+### What it still gets wrong
+
+| Correct text | Fine-tuned model | Why |
+|---|---|---|
+| प्रैक्टिस | प्राक्टिस | English word with a vowel error |
+| फोन | फ़ोन | Accepted spelling variant. Our lenient score allows it |
+| मेरे पास दो किताब है | मेरे पाँच दो किताब है | A real word error in clear speech. The original model got this one right |
+
+### Demo
+
+[notebooks/04_demo.ipynb](notebooks/04_demo.ipynb) opens a page that takes microphone or uploaded audio and shows both models side by side. The video uses it with real speakers from the FLEURS test set.
+
+## Edge cases covered
+
+| Area | Tested | What we saw after fine-tuning | Not tested |
+|---|---|---|---|
+| Audio | Noise, phone quality (both simulated) | Noise adds 8.5 points of WER, phone quality 2.4 | Far microphone, distorted audio |
+| Input | Silence, white noise, a musical chord, very short clips | Invents text when nobody speaks. One or two words: 48.5% WER | Real music, clips over 30 seconds |
+| Speaker | Women and men, conversation, speaking freely | Women 27.9%, men 29.2%, with overlapping intervals | Accent by state, fast speech, fillers |
+| Language | Hinglish and names (AI voice only), English | Hinglish 11.1% on 5 clips. English did not clearly change | Real Hinglish speech |
+| Text | Numbers, dots (nukta), nasal marks | Numbers and है / हैं are still weak | |
+| Model | Loops, wrong script, translating, correcting the speaker | Loops and wrong script nearly gone | Mistakes by real learners |
 
 ## Assumptions and limits
 
-- 10 hours of training speech is enough to show a clear change on a free GPU.
+**Data**
+
+- We assumed that 10 hours of training speech is enough to show a clear change on a free GPU. It was.
+- All IndicVoices speakers used are from Bihar, Madhya Pradesh, Rajasthan and Uttar Pradesh.
 - FLEURS has no speaker IDs, so we can check it for shared sentences but not shared speakers.
 - Noise and phone quality are simulated, so they only approximate real conditions.
+- Test 3 is AI speech and small. It does not show how the model handles real learners.
+
+**Scoring rules**
+
+- Hindi digits and 0-9 count as the same. A number in digits and the same number in words count as different.
+- English words are expected in Hindi script, as in the training data. "Facility" in Latin letters would count as wrong.
+- The strict score keeps nukta, chandrabindu and all vowel signs. The lenient score merges हाँ / हां, ज़रा / जरा and हिन्दी / हिंदी.
 - गयी and गई count as different words, even in the lenient score.
+
+**Model**
+
+- We trained once, with one random seed, so we have not measured how much the result changes between training runs.
+- The model learned from text that sometimes corrects the speaker, and may copy that habit.
 
 ## With two more weeks
 
 1. **Train with noise and speed changes (run C).** Noise still adds 8.5 points of WER, close to the 8.8 before training.
 2. **Use more varied data, not more steps.** The model memorised its 10 hours after about 1,000 steps. We used 6 of the 82 IndicVoices files.
-3. **Train on the as-spoken text and compare.** This would show whether the model can keep a learner's mistakes instead of tidying them.
+3. **Train on the as-spoken text and compare.** This would show whether it keeps non-standard spellings too. Then test grammar mistakes with recordings of real learners.
 4. **Add clips with no speech, and a speech detector,** so the model stops inventing text on silence.
 5. **Score numbers fairly,** so that 25 and पच्चीस count as the same.
 6. **Compare with LoRA (run D) and with a Hindi-specialised model** such as IndicConformer.
+
+## Code and how to run it
+
+| File | What it does |
+|---|---|
+| [notebooks/01_data.ipynb](notebooks/01_data.ipynb) | Loads the data, splits it and checks for leakage |
+| [notebooks/02_baseline.ipynb](notebooks/02_baseline.ipynb) | Scores the original model (run A) |
+| [notebooks/03_train.ipynb](notebooks/03_train.ipynb) | Fine-tunes and scores the model (run B) |
+| [notebooks/04_demo.ipynb](notebooks/04_demo.ipynb) | Scripted sentences and live demo |
+| [sivi_stt](sivi_stt) | The code used by the notebooks: data, text cleaning, scoring, training |
+| [scripts/compare_runs.py](scripts/compare_runs.py) | Compares two saved runs clip by clip |
+| [tests](tests) | Automatic tests for the code |
+| [results](results) | Every prediction and score |
+
+**To repeat the training on Kaggle:**
+
+1. Accept the terms of the [IndicVoices dataset](https://huggingface.co/datasets/ai4bharat/IndicVoices) on Hugging Face.
+2. Import `notebooks/03_train.ipynb`, turn Internet on and choose GPU T4 x2.
+3. Save a Hugging Face token with write access as a Kaggle secret named `HF_TOKEN`.
+4. Set `SMOKE = False` and run all cells.
+
+The trained weights are in a private Hugging Face repository. The demo notebook looks for them in the account of whoever runs it, so run the training notebook first.
+
+## Sources
+
+- Whisper paper, [Robust Speech Recognition via Large-Scale Weak Supervision](https://arxiv.org/abs/2212.04356): Table 13 for FLEURS WER, Figure 11 for training hours
+- Models: [whisper-small](https://huggingface.co/openai/whisper-small), [IndicConformer](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual), [MMS](https://huggingface.co/facebook/mms-1b-all)
+- Data: [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices), [FLEURS](https://huggingface.co/datasets/google/fleurs)

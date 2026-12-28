@@ -1,4 +1,4 @@
-"""Our own test recordings: what is read aloud in each file (01.m4a, 02.m4a, ...), and how files are read."""
+"""Our own scripted test: the sentence in each file (01.wav, 02.wav, ...), and how files are read."""
 import subprocess
 from pathlib import Path
 
