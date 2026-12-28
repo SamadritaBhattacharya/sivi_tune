@@ -4,8 +4,8 @@
 - **Video (model on real audio):** TBD
 - **Code:** https://github.com/SamadritaBhattacharya/sivi_tune
 
-**Status, 28 December 2026:** the original model and the first fine-tuned model (run B) have been scored on the same clips. Runs C and D have not started.
-`TBD` means the run has not happened. No number in this report is estimated.
+**Status, 28 December 2026:** the original model and the first fine-tuned model (run B) have been scored on the same clips. Two more planned runs (noise training and LoRA) were not done, for lack of time.
+`TBD` means not done yet. No number in this report is estimated.
 
 ## Summary
 
@@ -13,8 +13,6 @@
 |---|---|---|---|---|
 | A: original whisper-small | 56.8% | 25.1% | 76.9% | 47.5% |
 | **B: full fine-tune** | **32.5%** | **12.6%** | **28.6%** | **12.7%** |
-| C: B + noise and speed changes | TBD | TBD | TBD | TBD |
-| D: LoRA | TBD | TBD | TBD | TBD |
 
 WER is the share of words wrong and CER is the share of characters wrong. Lower is better.
 All rows use the anti-loop setting explained in round 3.
@@ -37,8 +35,8 @@ Main limitation: the speakers used come from only four states, so results will n
 | 2 | Fixed the scoring bug, chose the text column | Identical-looking words now match | Done |
 | 3 | Scored the original model (run A) | 56.8% WER on read speech, 76.9% on natural speech | Done |
 | 4 | Fine-tuned the model (run B) | 32.5% WER on read speech, 28.6% on natural speech | Done |
-| 5 | Noise and speed changes (run C), LoRA (run D) | TBD | Not started |
-| 6 | Error analysis, own recordings, demo | TBD | Not started |
+| 5 | Noise and speed changes (run C), LoRA (run D) | None | Not done, for lack of time |
+| 6 | Own recordings and demo | TBD | In progress |
 
 ## Main choices
 
@@ -346,7 +344,7 @@ Fine-tuning did not fix this. The model still invents text. We did not add any c
 
 ### What is lacking
 
-- **Noise costs as much as before.** Noise adds 8.5 points of WER now and added 8.8 before. Run C adds noise to the training audio to work on this.
+- **Noise costs as much as before.** Noise adds 8.5 points of WER now and added 8.8 before. Training with added noise is the next thing to try.
 - **है / हैं is still confused:** 47 times on FLEURS and 82 on IndicVoices, counting both directions.
 - **Some errors are only spelling:** यहां / यहाँ, ज़्यादा / ज्यादा. The lenient score accepts these, and gives 30.8% on FLEURS and 27.6% on IndicVoices.
 - **Numbers written as digits** are counted wrong when the model writes them as words, which hurts the FLEURS score.
@@ -362,4 +360,9 @@ Fine-tuning did not fix this. The model still invents text. We did not add any c
 
 ## With two more weeks
 
-TBD, after the error analysis.
+1. **Train with noise and speed changes (run C).** Noise still adds 8.5 points of WER, close to the 8.8 before training.
+2. **Use more varied data, not more steps.** The model memorised its 10 hours after about 1,000 steps. We used 6 of the 82 IndicVoices files.
+3. **Train on the as-spoken text and compare.** This would show whether the model can keep a learner's mistakes instead of tidying them.
+4. **Add clips with no speech, and a speech detector,** so the model stops inventing text on silence.
+5. **Score numbers fairly,** so that 25 and पच्चीस count as the same.
+6. **Compare with LoRA (run D) and with a Hindi-specialised model** such as IndicConformer.
